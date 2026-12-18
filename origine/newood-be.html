@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NEWOOD — Meubles sur mesure, du sol au plafond</title>
+  <meta name="description" content="NEWOOD by Menuiserie HM — dressings, meubles d'entrée et bibliothèques sur mesure, exactement aux dimensions de votre mur. Configurez votre meuble en 3D." />
+  <style>
+    :root{
+      --fougere:#4F5A46; --fougere-clair:#5F6B54; --noir:#1C1C1A;
+      --beige:#EFEDE4; --creme:#FAF8F5; --line:#ded9cd; --white:#fff;
+      --serif:"Times New Roman",Times,Georgia,serif;
+      --sans:"Helvetica Neue",Helvetica,Arial,system-ui,sans-serif;
+      --radius:4px; --shadow:0 14px 40px rgba(28,28,26,.10);
+    }
+    *{box-sizing:border-box} html,body{margin:0}
+    body{background:var(--creme);color:var(--noir);font-family:var(--sans);-webkit-font-smoothing:antialiased;line-height:1.55}
+    h1,h2,h3,.serif{font-family:var(--serif);font-weight:400;letter-spacing:-.01em}
+    .wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+    a{color:inherit}
+    .btn{display:inline-block;background:var(--fougere);color:#fff;border:0;border-radius:var(--radius);
+      padding:15px 28px;font-family:var(--sans);font-size:15px;font-weight:600;cursor:pointer;text-decoration:none;letter-spacing:.02em;transition:background .15s}
+    .btn:hover{background:#414a39}
+    .btn.big{padding:18px 38px;font-size:16.5px}
+    .kicker{font-size:12.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--fougere-clair)}
+
+    /* topbar */
+    .topbar{position:sticky;top:0;z-index:50;display:flex;align-items:center;justify-content:space-between;
+      padding:14px 24px;border-bottom:1px solid var(--line);background:rgba(250,248,245,.9);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+    .logo{display:inline-flex;align-items:baseline;gap:1px;font-family:var(--serif);font-size:24px;letter-spacing:.04em;color:var(--fougere);line-height:1;user-select:none}
+    .logo .ring{width:.82em;height:.82em;transform:translateY(.06em)}
+    .logo .sig{font-size:8.5px;letter-spacing:.18em;color:var(--fougere-clair);margin-left:6px;align-self:center}
+    .topbar .btn{padding:11px 20px;font-size:14px}
+
+    /* hero */
+    .hero{display:grid;grid-template-columns:1.05fr 1fr;gap:46px;align-items:center;padding:60px 0 70px}
+    .hero h1{font-size:clamp(38px,5.2vw,64px);line-height:1.03;margin:16px 0 20px}
+    .hero h1 em{font-style:italic;color:var(--fougere)}
+    .hero .lede{font-size:17px;color:#4a4740;max-width:46ch;margin:0 0 30px}
+    .heroart{background:var(--beige);border:1px solid var(--line);border-radius:var(--radius);aspect-ratio:4/5;overflow:hidden;box-shadow:var(--shadow)}
+    .heroart svg{width:100%;height:100%;display:block}
+    .heroart .cap-wrap{position:relative}
+    .trustrow{display:flex;gap:26px;margin-top:26px;font-size:13px;color:#6f6a60;flex-wrap:wrap}
+    .trustrow span::before{content:"—";color:var(--fougere);margin-right:7px}
+
+    section{padding:64px 0}
+    .band{background:var(--beige)}
+    .center{text-align:center}
+    h2{font-size:clamp(28px,3.6vw,40px);line-height:1.1;margin:0 0 14px}
+    .sub{font-size:16px;color:#55514a;max-width:60ch;margin:0 auto 40px}
+    .center .sub{margin-left:auto;margin-right:auto}
+
+    .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+    .grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+    .card{background:var(--white);border:1px solid var(--line);border-radius:var(--radius);padding:26px}
+    .card h3{font-size:21px;margin:0 0 8px}
+    .card p{font-size:14.5px;color:#55514a;margin:0}
+    .card .price{font-family:var(--serif);font-size:22px;color:var(--fougere);margin:2px 0 10px}
+    .stepn{width:34px;height:34px;border-radius:50%;background:var(--fougere);color:#fff;display:grid;place-items:center;font-weight:700;font-size:15px;margin-bottom:14px}
+
+    .compare{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+    .compare .col{background:var(--white);border:1px solid var(--line);border-radius:var(--radius);padding:22px}
+    .compare .col.hl{border-color:var(--fougere);box-shadow:inset 0 0 0 1px var(--fougere)}
+    .compare .amount{font-family:var(--serif);font-size:26px;margin:2px 0 12px}
+    .compare ul{list-style:none;padding:0;margin:0;font-size:13.5px;color:#55514a}
+    .compare li{padding:6px 0 6px 20px;position:relative}
+    .compare li::before{content:"";position:absolute;left:0;top:12px;width:6px;height:6px;border-radius:50%;background:var(--fougere-clair)}
+
+    .quotes{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+    .quote{background:var(--white);border:1px solid var(--line);border-radius:var(--radius);padding:26px;font-size:15.5px;color:#3a3730}
+    .quote .who{margin-top:14px;font-size:13px;color:#8a857a}
+
+    details.faq{border-bottom:1px solid var(--line);padding:8px 0}
+    details.faq summary{list-style:none;cursor:pointer;padding:14px 0;font-size:17px;font-weight:600;display:flex;justify-content:space-between;align-items:center}
+    details.faq summary::-webkit-details-marker{display:none}
+    details.faq summary::after{content:"+";color:var(--fougere);font-size:22px}
+    details.faq[open] summary::after{content:"–"}
+    details.faq p{margin:0 0 16px;font-size:14.5px;color:#55514a}
+
+    /* Vidéo grand écran (placeholder — A6) */
+    .video-frame{position:relative;aspect-ratio:16/9;width:100%;border-radius:var(--radius);overflow:hidden;cursor:pointer;
+      background:linear-gradient(135deg,#4F5A46 0%,#5F6B54 55%,#414a39 100%);border:1px solid var(--line);box-shadow:var(--shadow)}
+    .video-frame::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 42%,rgba(255,255,255,.10),transparent 60%)}
+    .video-inner{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;color:#fff;text-align:center;padding:20px}
+    .video-frame .play{transition:transform .18s}
+    .video-frame:hover .play{transform:scale(1.06)}
+    .video-cap{font-family:var(--serif);font-size:clamp(20px,3vw,30px)}
+    .video-cap b{color:#fff}
+    .video-sub{font-size:13.5px;color:rgba(255,255,255,.78)}
+    .video-toggle{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:74px;height:74px;border:0;border-radius:50%;
+      background:rgba(255,255,255,.94);cursor:pointer;display:grid;place-items:center;opacity:0;transition:opacity .2s ease,transform .15s ease;
+      box-shadow:0 8px 28px rgba(28,28,26,.28);z-index:3}
+    .video-frame:hover .video-toggle,.video-frame.is-paused .video-toggle{opacity:1}
+    .video-toggle:hover{transform:translate(-50%,-50%) scale(1.07)}
+    .video-toggle svg{width:34px;height:34px;fill:#4F5A46}
+    .video-badge{position:absolute;right:14px;bottom:12px;z-index:3;background:rgba(28,28,26,.55);color:#fff;font-size:11.5px;
+      letter-spacing:.12em;text-transform:uppercase;padding:6px 11px;border-radius:999px;-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
+    /* Vidéo atelier (section « Un menuisier, pas une marketplace ») */
+    .atelier-media{max-width:880px;margin:34px auto 0;position:relative;border-radius:var(--radius);overflow:hidden;
+      border:1px solid var(--line);box-shadow:var(--shadow);background:var(--beige);aspect-ratio:16/9}
+    .atelier-media video{display:block;width:100%;height:100%;object-fit:cover}
+    .atelier-media::after{content:"";position:absolute;inset:0;pointer-events:none;
+      background:linear-gradient(to top,rgba(28,28,26,.34),rgba(28,28,26,0) 42%);
+      box-shadow:inset 0 0 0 1px rgba(255,255,255,.06)}
+    .atelier-tag{position:absolute;left:16px;bottom:14px;z-index:2;display:inline-flex;align-items:center;gap:8px;
+      padding:7px 13px;border-radius:999px;background:rgba(250,248,245,.92);backdrop-filter:blur(4px);
+      font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--fougere);font-weight:600}
+    .atelier-tag::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--fougere)}
+    @media(max-width:640px){.atelier-media{margin-top:26px}.atelier-tag{left:12px;bottom:12px;font-size:11px;letter-spacing:.1em;padding:6px 11px}}
+    .finalcta{background:var(--fougere);color:#fff;text-align:center;border-radius:var(--radius);padding:56px 26px;margin:0 24px}
+    .finalcta h2{color:#fff}
+    .finalcta .sub{color:rgba(255,255,255,.85)}
+    .finalcta .btn{background:#fff;color:var(--fougere)} .finalcta .btn:hover{background:var(--beige)}
+
+    .notices-cta{background:var(--white);border:1px solid var(--line);border-radius:14px;padding:40px 28px;box-shadow:var(--shadow)}
+    footer{padding:36px 0;border-top:1px solid var(--line);color:#8a857a;font-size:12.5px}
+    footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+
+    @media (max-width:840px){
+      .hero{grid-template-columns:1fr;gap:26px;padding:34px 0 48px}
+      .heroart{aspect-ratio:4/3;order:-1}
+      .grid3,.grid4,.compare,.quotes{grid-template-columns:1fr}
+      .topbar .btn{padding:10px 15px;font-size:13px}
+      .logo .sig{display:none}
+      section{padding:48px 0}
+    }
+  </style>
+  <link rel="icon" href="favicon.png">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+</head>
+<body>
+
+  <div class="topbar">
+    <div class="logo" id="logoBrand"></div>
+    <a class="btn" id="cta-top" href="#">Configurer mon meuble 3D</a>
+  </div>
+
+  <div class="wrap">
+    <div class="hero">
+      <div>
+        <div class="kicker">Aménagement mur à mur · sol–plafond · sur mesure</div>
+        <h1>Le meuble exactement <em>aux dimensions de votre mur.</em></h1>
+        <p class="lede">Dressings, meubles d'entrée et bibliothèques réalisés du sol au plafond, à vos mesures exactes — pas 15 cm de vide en moins. Composez le vôtre en 3D et recevez un devis précis sous 48h.</p>
+        <a class="btn big" id="cta-hero" href="#">Configurer mon meuble 3D →</a>
+        <div class="trustrow"><span>Sur mesure au millimètre</span><span>Prix maîtrisé</span><span>Atelier artisan</span></div>
+      </div>
+      <div class="heroart" id="heroart"></div>
+    </div>
+  </div>
+
+  <!-- ===== Vidéo grand écran : démonstration du configurateur (A6) ===== -->
+  <section id="demo-video" style="padding-top:24px">
+    <div class="wrap center">
+      <div class="kicker">La démo en 45 secondes</div>
+      <h2>Voyez comme c'est simple.</h2>
+      <p class="sub">Une tringle, quelques tiroirs, on ouvre l'intérieur, on ajoute une porte, on change les coloris, et on envoie sa demande. Le configurateur 3D, en conditions réelles.</p>
+      <div class="video-frame" id="videoFrame">
+        <video id="demoVideo" autoplay muted loop playsinline preload="auto" poster="demo-newood-poster.jpg?v=2"
+               style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover">
+          <source src="demo-newood.mp4?v=2" type="video/mp4">
+        </video>
+        <span class="video-badge">Démo du configurateur · sans son</span>
+        <button class="video-toggle" id="videoToggle" aria-label="Lecture / pause"></button>
+      </div>
+      <script>
+        (function(){
+          var f=document.getElementById('videoFrame'), v=document.getElementById('demoVideo'), b=document.getElementById('videoToggle');
+          if(!f||!v||!b) return;
+          var PLAY='<svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>';
+          var PAUSE='<svg viewBox="0 0 24 24"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg>';
+          function sync(){ var p=v.paused; b.innerHTML=p?PLAY:PAUSE; f.classList.toggle('is-paused',p); }
+          function toggle(){ if(v.paused){ v.play(); } else { v.pause(); } }
+          var userPaused=false;   // si l'utilisateur met en pause volontairement, on ne relance pas tout seul
+          b.addEventListener('click', function(e){ e.stopPropagation(); userPaused=!v.paused; toggle(); });
+          f.addEventListener('click', function(){ userPaused=!v.paused; toggle(); });
+          v.addEventListener('play', sync); v.addEventListener('pause', sync);
+          // Lecture auto quand la vidéo est visible à l'écran, pause quand elle en sort
+          if('IntersectionObserver' in window){
+            new IntersectionObserver(function(es){ es.forEach(function(e){
+              if(e.isIntersecting){ if(!userPaused){ var p=v.play(); if(p&&p.catch) p.catch(function(){}); } }
+              else if(!v.paused){ v.pause(); }
+            }); }, {threshold:0.01}).observe(f);
+          } else { var pr=v.play(); if(pr&&pr.catch) pr.catch(function(){}); }
+          sync();
+        })();
+      </script>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap center">
+      <h2>Vous connaissez le problème</h2>
+      <p class="sub">Entre le meuble en kit qui ne rentre jamais et le sur-mesure traditionnel qui n'est pas dans tous les budgets, il n'y avait rien.</p>
+      <div class="grid3">
+        <div class="card"><h3>Le meuble en kit ne rentre jamais</h3><p>Largeurs figées, hauteurs standard : il reste toujours un vide inutilisable au-dessus et sur les côtés.</p></div>
+        <div class="card"><h3>Le menuisier n'est pas dans tous les budgets</h3><p>Un vrai savoir-faire artisanal — mais un dressing sur mesure traditionnel se chiffre entre 3 000 et 6 000 €.</p></div>
+        <div class="card"><h3>Notre réponse : les deux, sans le défaut</h3><p>Le vrai sur mesure d'atelier, au prix maîtrisé d'une production organisée. Du sol au plafond, sans un centimètre perdu.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap center">
+      <h2>Comment ça marche</h2>
+      <p class="sub">De votre mur à votre meuble installé, en 4 étapes.</p>
+      <div class="grid4">
+        <div class="card"><div class="stepn">1</div><h3>Vous mesurez</h3><p>Largeur et hauteur de votre mur, mesurées en millimètres.</p></div>
+        <div class="card"><div class="stepn">2</div><h3>Vous concevez</h3><p>Votre meuble avec notre configurateur 3D, simple et intuitif.</p></div>
+        <div class="card"><div class="stepn">3</div><h3>On fabrique</h3><p>Dans notre atelier, avec des panneaux et une quincaillerie professionnels.</p></div>
+        <div class="card"><div class="stepn">4</div><h3>Vous montez — ou nous</h3><p>Assemblage simple, notice en ligne. Ou montage sur place par nos soins.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap center">
+      <h2>Nos aménagements</h2>
+      <p class="sub">Trois familles, toutes du sol au plafond, toutes à vos mesures.</p>
+      <div class="grid3">
+        <div class="card"><h3>Dressing &amp; placard</h3><p>Penderie, tiroirs, étagères — l'aménagement complet de votre mur, portes comprises.</p></div>
+        <div class="card"><h3>Meuble d'entrée</h3><p>Vestiaire, tiroir à chaussures, étagères — même dans les entrées les plus étroites.</p></div>
+        <div class="card"><h3>Bibliothèque murale</h3><p>Du sol au plafond, mur à mur, avec des étagères qui ne plient pas sous les livres.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap center">
+      <h2>Comparez vous-même</h2>
+      <p class="sub">Exemple pour un dressing fermé d'environ 2,4 m × 2,5 m.</p>
+      <div class="compare">
+        <div class="col"><div class="kicker">Meuble en kit</div><div class="amount">± 950 €</div><ul><li>Dimensions figées</li><li>Vides perdus en haut et sur les côtés</li><li>Qualité grande série</li><li>Disponible en magasin</li></ul></div>
+        <div class="col hl"><div class="kicker" style="color:var(--fougere)">Nous</div><div class="amount">± 1 950 €</div><ul><li>Au millimètre de VOTRE mur</li><li>Sol–plafond, zéro espace perdu</li><li>Quincaillerie professionnelle, tiroirs amortis</li><li>Fabriqué par notre atelier de menuiserie</li></ul></div>
+        <div class="col"><div class="kicker">Menuisier classique</div><div class="amount">4 000 – 6 000 €</div><ul><li>Sur mesure</li><li>Un savoir-faire d'exception</li><li>Devis sur rendez-vous</li><li>Pose incluse</li></ul></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap center">
+      <h2>Ils nous ont fait confiance</h2>
+      <p class="sub">Clients de notre atelier de menuiserie.</p>
+      <div class="quotes">
+        <div class="quote">« On cherchait un vrai sur-mesure à un prix raisonnable, c'est exactement ce qu'on a eu. Le meuble est pensé au centimètre, pas un espace perdu, et le devis a été respecté à l'euro près. »<div class="who">Camille D., Namur</div></div>
+        <div class="quote">« Bluffé par le rapport qualité-prix. Les tiroirs se ferment tout seuls, et les finitions valent du haut de gamme que j'avais vu deux fois plus cher ailleurs. »<div class="who">Julien M., Gembloux</div></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap center" style="max-width:760px">
+      <h2>Une menuiserie, pas une marketplace</h2>
+      <p class="sub">Derrière chaque devis, une menuiserie spécialisée dans le sur-mesure.</p>
+      <p style="font-size:16px;color:#55514a;margin:0 auto;max-width:60ch">Chaque meuble est conçu et fabriqué dans notre atelier, avec les mêmes panneaux et la même quincaillerie que nous utilisons pour nos clients en menuiserie traditionnelle.</p>
+      <div class="atelier-media">
+        <video autoplay muted loop playsinline preload="metadata" poster="atelier-scie-format-poster.jpg">
+          <source src="atelier-scie-format.mp4" type="video/mp4">
+        </video>
+        <span class="atelier-tag">Notre atelier · Menuiserie HM</span>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap center" style="max-width:720px">
+      <div class="notices-cta">
+        <div class="kicker" style="margin-bottom:12px">Déjà client ?</div>
+        <h2>Notices de montage</h2>
+        <p class="sub" style="max-width:52ch;margin:10px auto 0">Vos meubles arrivent pré-percés et repérés. Retrouvez nos vidéos pas à pas pour un assemblage simple, à votre rythme.</p>
+        <a class="btn big" href="/notices" style="margin-top:22px">Accéder aux notices de montage →</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap" style="max-width:760px">
+      <h2 class="center">Questions fréquentes</h2>
+      <div style="margin-top:26px">
+        <details class="faq"><summary>Quel est le délai ?</summary><p>Comptez environ 2 mois de fabrication à partir du paiement et de la signature du devis.</p></details>
+        <details class="faq"><summary>Comment se passe la livraison ?</summary><p>Au choix : retrait gratuit à l'atelier, livraison à domicile, ou livraison + montage sur place par nos soins.</p></details>
+        <details class="faq"><summary>Le montage est-il compliqué ?</summary><p>Non. Les meubles arrivent pré-percés et repérés, avec une notice claire. Le montage se fait à deux en quelques heures — ou nous nous en chargeons.</p></details>
+        <details class="faq"><summary>Comment payer ?</summary><p>Paiement à la commande. La fabrication démarre à l'encaissement.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <div class="finalcta">
+    <div class="kicker" style="color:#F3F1EC;opacity:1;font-weight:700">Prêt à composer ?</div>
+    <h2>Votre mur mérite mieux qu'un vide de 15 cm.</h2>
+    <p class="sub">Composez votre projet en 2 minutes et recevez un devis précis sous 48h ouvrables.</p>
+    <a class="btn big" id="cta-final" href="#">Recevoir mon devis gratuit →</a>
+  </div>
+
+  <footer>
+    <div class="wrap" style="display:block">
+      <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:24px;align-items:flex-start">
+        <div style="max-width:42ch">
+          <div class="logo" style="margin-bottom:10px"><img src="logo-newood.png" alt="NEWOOD by Menuiserie HM" style="height:30px;width:auto;display:block"></div>
+          <div>Dressings et rangements sur mesure, du sol au plafond, fabriqués par notre atelier de menuiserie.</div>
+        </div>
+        <div style="line-height:2">
+          <a href="mailto:info@newood.be">info@newood.be</a><br>
+          <a href="mailto:info@newood.be?subject=Une%20question%20sur%20mon%20projet">Contactez-nous pour d'autres questions</a>
+        </div>
+      </div>
+      <div style="margin-top:22px;padding-top:16px;border-top:1px solid var(--line)">© 2026 Newood · Tous droits réservés. <a href="mentions-legales.pdf?v=1" target="_blank" rel="noopener">Mentions légales</a> · <a href="cgv.pdf?v=4" target="_blank" rel="noopener">CGV</a> · <a href="confidentialite.pdf?v=1" target="_blank" rel="noopener">Confidentialité</a></div>
+    </div>
+  </footer>
+
+  <script>
+    // URL du configurateur (domaine client). Replis sur le .netlify.app tant que le DNS n'est pas propagé.
+    var CONFIG_URL = "https://newood.shop";
+    ["cta-top","cta-hero","cta-final"].forEach(function(id){ var a=document.getElementById(id); a.href = CONFIG_URL + (location.search || ""); /* recopie fbclid + UTM vers newood.shop (attribution Meta) */ a.addEventListener("click",function(){ try{ if(window.fbq) fbq("trackCustom","ClicConfigurateur",{bouton:id}); }catch(e){} }); });
+
+    // Logo NEWOOD officiel
+    document.getElementById('logoBrand').innerHTML = '<img src="logo-newood.png" alt="NEWOOD by Menuiserie HM" style="height:34px;width:auto;display:block">';
+
+    // Visuel animé du configurateur (aperçu) — remplaçable par une vidéo 30 s
+    var hero=document.getElementById('heroart');
+    hero.innerHTML='<svg viewBox="0 0 440 540" preserveAspectRatio="xMidYMid meet">'
+      +'<rect width="440" height="540" fill="#EFEDE4"/><rect width="440" height="382" fill="#4F5A46"/><rect y="382" width="440" height="158" fill="#AFA694"/>'
+      +'<ellipse cx="220" cy="452" rx="132" ry="14" fill="#000" opacity=".12"/>'
+      +'<g class="el" id="carcass"><rect x="110" y="70" width="220" height="380" fill="#F3F1EC" stroke="#232a20" stroke-width="2"/><rect x="112" y="72" width="216" height="376" fill="#5F6B54" opacity=".16"/><line x1="220" y1="72" x2="220" y2="448" stroke="#232a20" stroke-width="1.6"/></g>'
+      +'<g class="el" id="shelves"><rect x="118" y="150" width="94" height="7" fill="#EDE7DA" stroke="#232a20"/><rect x="118" y="235" width="94" height="7" fill="#EDE7DA" stroke="#232a20"/><rect x="118" y="320" width="94" height="7" fill="#EDE7DA" stroke="#232a20"/></g>'
+      +'<g class="el" id="rail"><line x1="232" y1="112" x2="318" y2="112" stroke="#5c6157" stroke-width="4" stroke-linecap="round"/><path d="M252 112 l-9 28 h18 z" fill="#EDE7DA" stroke="#232a20"/><path d="M288 112 l-9 32 h18 z" fill="#D8CABD" stroke="#232a20"/></g>'
+      +'<g class="el" id="drawers"><rect x="228" y="350" width="94" height="44" fill="#EDE7DA" stroke="#232a20"/><rect x="228" y="398" width="94" height="44" fill="#EDE7DA" stroke="#232a20"/></g>'
+      +'<g class="el" id="handles"><line x1="264" y1="372" x2="286" y2="372" stroke="#5c6157" stroke-width="3" stroke-linecap="round"/><line x1="264" y1="420" x2="286" y2="420" stroke="#5c6157" stroke-width="3" stroke-linecap="round"/></g>'
+      +'<g class="door" id="doorL"><rect x="110" y="70" width="110" height="380" fill="#C09F72" stroke="#232a20" stroke-width="1.5"/><line x1="210" y1="235" x2="210" y2="290" stroke="#5c6157" stroke-width="4" stroke-linecap="round"/></g>'
+      +'<g class="door" id="doorR"><rect x="220" y="70" width="110" height="380" fill="#C09F72" stroke="#232a20" stroke-width="1.5"/><line x1="230" y1="235" x2="230" y2="290" stroke="#5c6157" stroke-width="4" stroke-linecap="round"/></g>'
+      +'<text id="heroCap" x="220" y="502" text-anchor="middle" font-family="Times New Roman,serif" font-size="21" fill="#3a4436">Sur mesure, du sol au plafond</text></svg>';
+    var st=document.createElement('style');
+    st.textContent='#heroart .el{opacity:0;transition:opacity .5s ease,transform .5s cubic-bezier(.2,.8,.2,1)}#heroart .el.in{opacity:1}#heroart #shelves:not(.in),#heroart #rail:not(.in){transform:translateY(-14px)}#heroart #drawers:not(.in){transform:translateY(16px)}#heroart .el.in{transform:none}#heroart .door{transition:transform .85s cubic-bezier(.45,.05,.15,1),fill .6s,opacity .6s}#heroart #heroCap{transition:opacity .35s}';
+    document.head.appendChild(st);
+    (function(){var g=function(id){return document.getElementById(id);},cap=g('heroCap');
+      function doors(cl,fill){[['doorL',-34],['doorR',34]].forEach(function(a){var d=g(a[0]);d.style.transform=cl?'translateX(0)':'translateX('+a[1]+'px)';d.style.opacity=cl?1:0;if(fill)d.querySelector('rect').setAttribute('fill',fill);});}
+      function setc(t){cap.style.opacity=0;setTimeout(function(){cap.textContent=t;cap.style.opacity=1;},170);}
+      var clr=function(){['carcass','shelves','rail','drawers','handles'].forEach(function(i){g(i).classList.remove('in');});};
+      var steps=[function(){clr();doors(false);setc('Sur mesure, du sol au plafond');},
+        function(){g('carcass').classList.add('in');setc('Pensé pour votre mur');},
+        function(){g('shelves').classList.add('in');setc('Ajoutez des étagères');},
+        function(){g('rail').classList.add('in');setc('Une penderie sur mesure');},
+        function(){g('drawers').classList.add('in');g('handles').classList.add('in');setc('Des tiroirs, où vous voulez');},
+        function(){doors(true,'#C09F72');setc('Habillez les façades');},
+        function(){doors(true,'#25262A');setc('Changez les coloris');},
+        function(){doors(true,'#F3F1EC');setc('Votre offre en 2 minutes');}];
+      var i=0;var tick=function(){steps[i]();i=(i+1)%steps.length;};tick();setInterval(tick,1400);
+    })();
+  </script>
+
+  <!-- ========== BANNIÈRE COOKIES + PIXEL META (ne se charge qu'après consentement) ========== -->
+  <div id="cookieBanner" role="dialog" aria-live="polite" aria-label="Consentement aux cookies" style="display:none;position:fixed;left:12px;right:12px;bottom:12px;z-index:9999;max-width:620px;margin:0 auto;background:#fff;border:1px solid #ded9cd;border-radius:14px;box-shadow:0 12px 40px rgba(0,0,0,.18);padding:16px 18px;font-size:13.5px;color:#1C1C1A;line-height:1.5">
+    <div style="font-weight:600;margin-bottom:4px">Cookies &amp; données</div>
+    <div style="color:#55514a">Nous utilisons des cookies de mesure d'audience (pixel Meta) pour améliorer le site et nos publicités. Vous pouvez les accepter ou les refuser. Voir notre <a href="confidentialite.pdf?v=1" target="_blank" rel="noopener">politique de confidentialité</a>.</div>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px">
+      <button type="button" id="cookieAccept" style="flex:1;min-width:140px;padding:10px 14px;border:none;border-radius:999px;background:#4F5A46;color:#fff;font:inherit;font-weight:600;cursor:pointer">Accepter</button>
+      <button type="button" id="cookieRefuse" style="flex:1;min-width:140px;padding:10px 14px;border:1px solid #ded9cd;border-radius:999px;background:#fff;color:#1C1C1A;font:inherit;cursor:pointer">Refuser</button>
+    </div>
+  </div>
+  <script>
+    (function(){
+      /* >>> ID DU PIXEL META À COLLER ICI (donné par le client, ~15-16 chiffres). Vide = pixel désactivé. <<< */
+      var META_PIXEL_ID = '1454344566873600';
+      var KEY='newood_cookie_consent';
+      function get(){ try{ return localStorage.getItem(KEY); }catch(e){ return null; } }
+      function set(v){ try{ localStorage.setItem(KEY,v); }catch(e){} }
+      function loadPixel(){
+        if(!META_PIXEL_ID || window.__fbqLoaded) return; window.__fbqLoaded=true;
+        !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+        fbq('init', META_PIXEL_ID); fbq('track', 'PageView'); fbq('track', 'ViewContent', { content_name: 'Landing newood.be' });
+      }
+      var b=document.getElementById('cookieBanner');
+      function hide(){ b.style.display='none'; }
+      function decide(v){ set(v); window.NEWOOD_COOKIE_CONSENT=v; hide(); if(v==='accepted') loadPixel(); }
+      var saved=get();
+      if(!saved){ b.style.display='block'; }
+      else { window.NEWOOD_COOKIE_CONSENT=saved; if(saved==='accepted') loadPixel(); }
+      var a=document.getElementById('cookieAccept'), r=document.getElementById('cookieRefuse');
+      if(a) a.addEventListener('click',function(){ decide('accepted'); });
+      if(r) r.addEventListener('click',function(){ decide('refused'); });
+    })();
+  </script>
+</body>
+</html>

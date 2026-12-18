@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Notices de montage — NEWOOD</title>
+  <meta name="description" content="Les notices de montage en vidéo de vos meubles NEWOOD by Menuiserie HM." />
+  <style>
+    :root{
+      --fougere:#4F5A46; --fougere-clair:#5F6B54; --noir:#1C1C1A;
+      --beige:#EFEDE4; --creme:#FAF8F5; --line:#ded9cd; --white:#fff;
+      --serif:"Times New Roman",Times,Georgia,serif;
+      --sans:"Helvetica Neue",Helvetica,Arial,system-ui,sans-serif;
+      --radius:4px; --shadow:0 14px 40px rgba(28,28,26,.10);
+    }
+    *{box-sizing:border-box} html,body{margin:0}
+    body{background:var(--creme);color:var(--noir);font-family:var(--sans);-webkit-font-smoothing:antialiased;line-height:1.55}
+    h1,h2,h3{font-family:var(--serif);font-weight:400;letter-spacing:-.01em;margin:0}
+    a{color:var(--fougere)}
+    .wrap{max-width:980px;margin:0 auto;padding:0 20px}
+    .topbar{position:sticky;top:0;z-index:50;display:flex;align-items:center;justify-content:space-between;
+      padding:16px 20px;background:rgba(250,248,245,.92);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+    .logo{font-family:var(--serif);font-size:20px;letter-spacing:.04em;color:var(--fougere)}
+    .logo .sig{font-size:10px;letter-spacing:.16em;color:var(--fougere-clair);margin-left:6px}
+    .backlink{font-size:13.5px;color:var(--fougere-clair);text-decoration:none}
+    .backlink:hover{color:var(--noir)}
+    .head{text-align:center;padding:52px 0 10px}
+    .kicker{font-size:12.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--fougere-clair);margin-bottom:14px}
+    .head h1{font-size:clamp(30px,5vw,46px)}
+    .head p{color:#55514a;font-size:16px;max-width:60ch;margin:14px auto 0}
+    .list{padding:30px 0 70px;display:grid;gap:34px}
+    .nitem{background:var(--white);border:1px solid var(--line);border-radius:12px;overflow:hidden;box-shadow:var(--shadow)}
+    .nitem h2{font-size:20px;padding:16px 18px 12px}
+    .frame{position:relative;width:100%;aspect-ratio:16/9;background:#1C1C1A}
+    .frame iframe,.frame video{position:absolute;inset:0;width:100%;height:100%;border:0;display:block;background:#1C1C1A}
+    .empty{text-align:center;padding:64px 20px 80px;color:#55514a}
+    .empty .big{font-size:22px;font-family:var(--serif);color:var(--noir);margin-bottom:10px}
+    .empty svg{width:54px;height:54px;color:var(--fougere-clair);opacity:.6;margin-bottom:18px}
+    footer{padding:30px 0;border-top:1px solid var(--line);color:#8a857a;font-size:12.5px;text-align:center}
+    footer a{color:#8a857a}
+  </style>
+  <link rel="icon" href="favicon.png">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+</head>
+<body>
+  <div class="topbar">
+    <div class="logo"><img src="logo-newood.png" alt="NEWOOD by Menuiserie HM" style="height:28px;width:auto;display:block"></div>
+    <a class="backlink" href="./">← Retour au site</a>
+  </div>
+
+  <div class="wrap">
+    <div class="head">
+      <div class="kicker">Montez vos meubles l'esprit tranquille</div>
+      <h1>Notices de montage</h1>
+      <p>Retrouvez ici les vidéos pas à pas pour assembler vos meubles NEWOOD. Chaque étape est filmée dans notre atelier.</p>
+    </div>
+    <div id="notices" class="list" aria-live="polite">
+      <div class="empty" id="loading"><div class="big">Chargement…</div></div>
+    </div>
+  </div>
+
+  <footer>© 2026 Newood · <a href="./">newood.be</a> · Fabriqué par notre atelier de menuiserie</footer>
+
+  <script src="supabase-config.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script>
+  (function () {
+    'use strict';
+    var box = document.getElementById('notices');
+    function esc(s){ return String(s==null?'':s).replace(/[&<>"]/g,function(c){return ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c];}); }
+
+    // Transforme un lien YouTube/Vimeo en URL intégrable
+    function ytId(u){ var m = u.match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|embed\/|shorts\/))([A-Za-z0-9_-]{6,})/); return m ? m[1] : null; }
+    function vimeoId(u){ var m = u.match(/vimeo\.com\/(?:video\/)?(\d+)/); return m ? m[1] : null; }
+
+    function playerHTML(it){
+      var u = it.url || '';
+      var yt = ytId(u);
+      if (it.type === 'youtube' || yt){ var id = yt || u; return '<iframe src="https://www.youtube-nocookie.com/embed/'+esc(id)+'" title="'+esc(it.title)+'" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>'; }
+      var vm = vimeoId(u);
+      if (it.type === 'vimeo' || vm){ return '<iframe src="https://player.vimeo.com/video/'+esc(vm||'')+'" title="'+esc(it.title)+'" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe>'; }
+      // lien direct / fichier téléversé
+      return '<video controls preload="metadata" playsinline src="'+esc(u)+'"></video>';
+    }
+
+    function renderEmpty(){
+      box.innerHTML = '<div class="empty">'
+        + '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M10 9l5 3-5 3z"/></svg>'
+        + '<div class="big">Les notices arrivent bientôt</div>'
+        + '<p>Nos vidéos de montage sont en préparation. Revenez d\'ici peu — elles seront publiées ici dès qu\'elles seront prêtes.</p></div>';
+    }
+    function renderList(items){
+      if (!items.length) { renderEmpty(); return; }
+      box.innerHTML = items.map(function(it){
+        return '<div class="nitem"><h2>'+esc(it.title||'Notice de montage')+'</h2><div class="frame">'+playerHTML(it)+'</div></div>';
+      }).join('');
+    }
+
+    try {
+      var cfg = window.NEWOOD_SUPABASE;
+      if (!cfg || !window.supabase) { renderEmpty(); return; }
+      var sb = window.supabase.createClient(cfg.url, cfg.key);
+      sb.from('pricing').select('data').eq('key','notices').maybeSingle().then(function(res){
+        if (res.error) { renderEmpty(); return; }
+        var items = (res.data && res.data.data && Array.isArray(res.data.data.items)) ? res.data.data.items : [];
+        renderList(items);
+      }).catch(function(){ renderEmpty(); });
+    } catch (e) { renderEmpty(); }
+  })();
+  </script>
+</body>
+</html>
